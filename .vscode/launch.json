@@ -2,7 +2,7 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "PINmu Desktop Debug",
+            "name": "FormDev Debug",
             "program": "${workspaceFolder}/lib/main.dart",
             "request": "launch",
             "flutterMode": "debug",
