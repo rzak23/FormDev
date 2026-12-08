@@ -1,5 +1,6 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:formdev/apps/config/enum.dart';
 import 'package:formdev/apps/models/dropdown_model.dart';
 import 'package:formdev/core/utils/list_options.dart';
@@ -60,6 +61,10 @@ class ChecksumController extends GetxController {
     }
 
     return hashValue;
+  }
+
+  Future<void> onClickCopy() async {
+    await Clipboard.setData(ClipboardData(text: txtHasil.text));
   }
 
   void onClickBack() {

@@ -40,10 +40,9 @@ class FdDropdown<T> extends StatelessWidget {
         focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
       ),
-      items:
-          items.map((e) {
-            return DropdownMenuItem(value: e.value, child: Text(e.label));
-          }).toList(),
+      items: items.map((e) {
+        return DropdownMenuItem(value: e.value, child: Text(e.label));
+      }).toList(),
       onChanged: isEnable ? onChange : null,
     );
   }
@@ -55,11 +54,13 @@ class FdTextForm extends StatelessWidget {
   final TextInputType keyboardType;
   final TextEditingController controller;
   final IconData? prefixIcon;
+  final IconData? suffixIcon;
   final bool readOnly;
   final bool obscureText;
   final int? maxLength;
   final int maxLines;
   final Function(String)? onChange;
+  final Function()? suffixAction;
   final List<TextInputFormatter>? inputFormatters;
   final FloatingLabelBehavior? labelBehavior;
 
@@ -69,11 +70,13 @@ class FdTextForm extends StatelessWidget {
     this.hintText,
     this.keyboardType = TextInputType.text,
     this.prefixIcon,
+    this.suffixIcon,
     this.readOnly = false,
     this.obscureText = false,
     this.maxLength,
     this.maxLines = 1,
     this.onChange,
+    this.suffixAction,
     this.inputFormatters,
     this.labelBehavior = FloatingLabelBehavior.auto,
     super.key,
@@ -100,6 +103,9 @@ class FdTextForm extends StatelessWidget {
         enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
         focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+        suffixIcon: StringUtils.isNotNullOrEmpty(suffixIcon)
+            ? (suffixAction != null ? IconButton(icon: Icon(suffixIcon), onPressed: suffixAction) : Icon(suffixIcon))
+            : null,
       ),
       onChanged: onChange,
     );
