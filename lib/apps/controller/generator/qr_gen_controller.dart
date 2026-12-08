@@ -6,7 +6,7 @@ class QrGenController extends GetxController {
 
   RxString input = "".obs;
 
-  onClickBack() {
+  void onClickBack() {
     Get.back();
   }
 }

@@ -11,7 +11,7 @@ class HashGeneratorController extends GetxController {
 
   String input = "";
 
-  onClickHash() async {
+  Future<void> onClickHash() async {
     Map<String, HashDigest> hashValue = _generateHash();
 
     txtHasilMD5.text = hashValue["md5"].toString();
@@ -32,7 +32,7 @@ class HashGeneratorController extends GetxController {
     return data;
   }
 
-  onClickBack() {
+  void onClickBack() {
     Get.back();
   }
 }

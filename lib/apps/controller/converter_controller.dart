@@ -24,11 +24,11 @@ class ConverterController extends GetxController {
 
   @override
   onInit() async {
-    await initData();
+    initData();
     super.onInit();
   }
 
-  initData() {
+  void initData() {
     opsiConverter.value = ListOptions.opsiConverter();
     opsiUkuranFrom.value = ListOptions.opsiData();
     opsiUkuranTo.value = ListOptions.opsiData();
@@ -40,7 +40,7 @@ class ConverterController extends GetxController {
     txtTo.text = "0";
   }
 
-  onChangeOpsi(ModeConverter value) {
+  void onChangeOpsi(ModeConverter value) {
     opsiUkuranFrom.clear();
     opsiUkuranTo.clear();
     if (value == ModeConverter.data) {
@@ -62,7 +62,7 @@ class ConverterController extends GetxController {
     selectedConverter.value = value;
   }
 
-  onChangeSubOpsi(String tipe, dynamic value) {
+  void onChangeSubOpsi(String tipe, dynamic value) {
     if (tipe == "from") {
       selectedUkuranFrom.value = value;
     } else {
@@ -70,7 +70,7 @@ class ConverterController extends GetxController {
     }
   }
 
-  onHitungKonversi(String tipe, double nilai) {
+  void onHitungKonversi(String tipe, double nilai) {
     double hasil = 0;
 
     if (selectedConverter.value == ModeConverter.data) {
@@ -92,7 +92,7 @@ class ConverterController extends GetxController {
     }
   }
 
-  onClickBack() {
+  void onClickBack() {
     Get.back();
   }
 }

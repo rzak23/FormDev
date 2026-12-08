@@ -13,47 +13,47 @@ class MainMenuController extends GetxController {
     super.onInit();
   }
 
-  onClickUuid() {
+  void onClickUuid() {
     Get.toNamed(RouteName.genUuid);
   }
 
-  onClickLorem() {
+  void onClickLorem() {
     Get.toNamed(RouteName.genLoremIpsum);
   }
 
-  onClickNano() {
+  void onClickNano() {
     Get.toNamed(RouteName.genNanoId);
   }
 
-  onClickBase64Text() {
+  void onClickBase64Text() {
     Get.toNamed(RouteName.base64Text);
   }
 
-  onCliCkHashGenerator() {
+  void onCliCkHashGenerator() {
     Get.toNamed(RouteName.hashGenerator);
   }
 
-  onClickChecksum() {
+  void onClickChecksum() {
     Get.toNamed(RouteName.checksum);
   }
 
-  onClickPasswordGenerator() {
+  void onClickPasswordGenerator() {
     Get.toNamed(RouteName.genPassword);
   }
 
-  onClickQrGenerator() {
+  void onClickQrGenerator() {
     Get.toNamed(RouteName.genQR);
   }
 
-  onClickBase64Image() {
+  void onClickBase64Image() {
     Get.toNamed(RouteName.base64Image);
   }
 
-  onClickConverter() {
+  void onClickConverter() {
     Get.toNamed(RouteName.converter);
   }
 
-  onLoadTheme() async {
+  Future<void> onLoadTheme() async {
     Preference preference = Preference();
 
     ThemeMode theme = await preference.getThemeDefault();
@@ -64,7 +64,7 @@ class MainMenuController extends GetxController {
     }
   }
 
-  onClickChangeTheme(bool isDark) async {
+  Future<void> onClickChangeTheme(bool isDark) async {
     ThemeController themeController = ThemeController();
     if (isDark) {
       themeController.setThemeMode(ThemeMode.dark);

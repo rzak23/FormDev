@@ -30,14 +30,14 @@ class LoremIpsumController extends GetxController {
 
   Future<void> initData() async {
     opsiLorem.value = ListOptions.opsiLoremIpsum();
-    await onChangeOpsi(selectedOpsiLorem.value);
+    onChangeOpsi(selectedOpsiLorem.value);
 
     txtJmlKata.text = jlmKata.value.toString();
     txtJmlKalimat.text = jmlKalimat.value.toString();
     txtJmlParagraf.text = jmlParagraf.value.toString();
   }
 
-  onChangeOpsi(LoremOpsi value) {
+  void onChangeOpsi(LoremOpsi value) {
     if (value == LoremOpsi.words) {
       disableKata.value = false;
       disableKalimat.value = true;
@@ -55,7 +55,7 @@ class LoremIpsumController extends GetxController {
     selectedOpsiLorem.value = value;
   }
 
-  onClickGenerate() async {
+  Future<void> onClickGenerate() async {
     String result;
 
     result = await _generateLorem();
@@ -79,7 +79,7 @@ class LoremIpsumController extends GetxController {
     return output;
   }
 
-  onClickReset() {
+  void onClickReset() {
     jmlKalimat.value = 0;
     jmlKalimat.value = 0;
     jmlParagraf.value = 0;
@@ -90,7 +90,7 @@ class LoremIpsumController extends GetxController {
     txtHasil.text = "";
   }
 
-  onClickBack() {
+  void onClickBack() {
     Get.back();
   }
 }

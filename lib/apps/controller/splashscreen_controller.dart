@@ -8,7 +8,7 @@ class SplashscreenController extends GetxController {
     super.onReady();
   }
 
-  readyInitData() async {
+  Future<void> readyInitData() async {
     Future.delayed(const Duration(milliseconds: 3000), () async {
       Get.offAllNamed(RouteName.mainMenu);
     });

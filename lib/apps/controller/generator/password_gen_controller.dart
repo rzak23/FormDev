@@ -14,14 +14,14 @@ class PasswordGenController extends GetxController {
   static const _numChars = '0123456789';
   static const _symChars = '!@#\$%^&*-_=+';
 
-  onClickCharOpsi(String opsi, bool value) {
+  void onClickCharOpsi(String opsi, bool value) {
     if (opsi == "upper") upper.value = value;
     if (opsi == "lower") lower.value = value;
     if (opsi == "number") number.value = value;
     if (opsi == "simbol") symbols.value = value;
   }
 
-  onClickGenerate() {
+  void onClickGenerate() {
     String password = _generateRandomPass();
     txtHasil.text = password;
   }
@@ -39,7 +39,7 @@ class PasswordGenController extends GetxController {
     return result;
   }
 
-  onClickBack() {
+  void onClickBack() {
     Get.back();
   }
 }

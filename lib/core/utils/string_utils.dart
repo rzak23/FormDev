@@ -1,5 +1,5 @@
 class StringUtils {
-  static isNullOrEmpty(val) {
+  static bool isNullOrEmpty(dynamic val) {
     bool iRes = true;
     if (val == null || val == '' || val == "null") {
       iRes = true;
@@ -10,7 +10,7 @@ class StringUtils {
     return iRes;
   }
 
-  static isNotNullOrEmpty(val) {
+  static bool isNotNullOrEmpty(dynamic val) {
     bool iRes = true;
     if (val == null || val == '' || val == "null") {
       iRes = false;
@@ -21,7 +21,7 @@ class StringUtils {
     return iRes;
   }
 
-  static readDataString(data) {
+  static String readDataString(dynamic data) {
     String sres = "";
     if (!StringUtils.isNullOrEmpty(data)) {
       try {
@@ -40,7 +40,7 @@ class StringUtils {
     }
   }
 
-  static readDataInt(data) {
+  static int readDataInt(dynamic data) {
     int sres = 0;
     if (!StringUtils.isNullOrEmpty(data)) {
       try {
@@ -54,7 +54,7 @@ class StringUtils {
     }
   }
 
-  static readDataDouble(data) {
+  static double readDataDouble(dynamic data) {
     double sres = 0;
     if (!StringUtils.isNullOrEmpty(data)) {
       try {
@@ -68,7 +68,7 @@ class StringUtils {
     }
   }
 
-  static readDataBool(data) {
+  static bool readDataBool(dynamic data) {
     bool boolres = false;
     if (!StringUtils.isNullOrEmpty(data)) {
       try {

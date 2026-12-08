@@ -30,7 +30,7 @@ class UuidController extends GetxController {
     opsiUuid.value = ListOptions.opsiUuid();
   }
 
-  onChangeOpsi(String value) {
+  void onChangeOpsi(String value) {
     versiUuid = value;
     if (versiUuid != "v5") {
       showJml.value = true;
@@ -41,14 +41,14 @@ class UuidController extends GetxController {
     }
   }
 
-  onClickGenerate() async {
+  Future<void> onClickGenerate() async {
     List<String> output = [];
 
     output = await _generateIdWithJml();
     txtOutput.text = output.toString();
   }
 
-  _generateIdWithJml() {
+  Future<List<String>> _generateIdWithJml() async {
     Uuid id = Uuid();
     List<String> genId = [];
 
@@ -71,7 +71,7 @@ class UuidController extends GetxController {
     return genId;
   }
 
-  onClickReset() async {
+  Future<void> onClickReset() async {
     txtJumlah.text = "";
     jumlah = 0;
     txtOutput.text = "";

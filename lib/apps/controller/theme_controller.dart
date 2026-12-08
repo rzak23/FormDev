@@ -21,13 +21,13 @@ class ThemeController extends GetxController {
     Get.changeThemeMode(tema); // opsional, biar tetap sinkron dgn Get.theme
   }
 
-  setThemeMode(ThemeMode mode) {
+  void setThemeMode(ThemeMode mode) {
     _themeMode.value = mode;
     Get.changeThemeMode(mode);
     _saveTheme(mode);
   }
 
-  _saveTheme(ThemeMode mode) async {
+  Future<void> _saveTheme(ThemeMode mode) async {
     Preference preference = Preference();
 
     String tema;

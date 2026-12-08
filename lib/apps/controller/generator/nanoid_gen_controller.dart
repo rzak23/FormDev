@@ -21,16 +21,16 @@ class NanoidGenController extends GetxController {
 
   Future<void> initData() async {
     listOpsi.value = ListOptions.opsiNanoId();
-    await onChangeOpsi(selectedOpsi.value);
+    onChangeOpsi(selectedOpsi.value);
 
     txtPanjangChar.text = panjangChar.value.toString();
   }
 
-  onChangeOpsi(String value) {
+  void onChangeOpsi(String value) {
     selectedOpsi.value = value;
   }
 
-  onClickGenerate() {
+  void onClickGenerate() {
     String nanoid = _generateNano();
     txtHasil.text = nanoid;
   }
@@ -40,7 +40,7 @@ class NanoidGenController extends GetxController {
     return id;
   }
 
-  onClickBack() {
+  void onClickBack() {
     Get.back();
   }
 }

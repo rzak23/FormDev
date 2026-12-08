@@ -12,14 +12,14 @@ class Base64TextController extends GetxController {
 
   String input = "";
 
-  onChangeMode(bool value) {
+  void onChangeMode(bool value) {
     isEncoder.value = value;
     mode.value = value ? "Encoder" : "Decoder";
     txtInput.text = "";
     txtHasil.text = "";
   }
 
-  onClickProses() {
+  void onClickProses() {
     String result;
     if (isEncoder.value) {
       result = Base64Encoder().convert(input.codeUnits);
@@ -31,7 +31,7 @@ class Base64TextController extends GetxController {
     txtHasil.text = result.toString();
   }
 
-  onClickBack() {
+  void onClickBack() {
     Get.back();
   }
 }
