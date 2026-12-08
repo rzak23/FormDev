@@ -26,50 +26,44 @@ class ChecksumController extends GetxController {
     opsiHash.value = ListOptions.opsiHash();
   }
 
-  onChangOpsi(ModeHash value) async {
+  Future<void> onChangOpsi(ModeHash value) async {
     selectedOpsi.value = value;
     if (_selectedFile != null) {
-      HashDigest hash = await _checkFileSum(_selectedFile!.bytes!);
+      HashDigest hash = await _checkFileSum(_selectedFile!.readAsByteStream());
       txtHasil.text = hash.toString();
     }
   }
 
-  onClickPilihFile() async {
-    FilePickerResult? resultPicker = await FilePicker.pickFiles(
-      allowMultiple: false,
-      type: FileType.any,
-      withData: true,
-    );
-    if (resultPicker == null) {
-      return;
-    }
+  Future<void> onClickPilihFile() async {
+    final resultPicker = await FilePicker.pickFile(type: FileType.any);
+    if (resultPicker == null) return;
 
-    _selectedFile = resultPicker.files.first;
-    HashDigest hash = await _checkFileSum(_selectedFile!.bytes!);
+    _selectedFile = resultPicker;
+    HashDigest hash = await _checkFileSum(_selectedFile!.readAsByteStream());
     txtHasil.text = hash.toString();
   }
 
-  Future<HashDigest> _checkFileSum(Uint8List bytesFile) async {
+  Future<HashDigest> _checkFileSum(Stream<List<int>> stream) async {
     HashDigest hashValue;
     switch (selectedOpsi.value) {
       case ModeHash.md5:
-        hashValue = md5.convert(bytesFile);
+        hashValue = await md5.bind(stream).first;
         break;
       case ModeHash.sha1:
-        hashValue = sha1.convert(bytesFile);
+        hashValue = await sha1.bind(stream).first;
         break;
       case ModeHash.sha256:
-        hashValue = sha256.convert(bytesFile);
+        hashValue = await sha256.bind(stream).first;
         break;
       case ModeHash.sha512:
-        hashValue = sha512.convert(bytesFile);
+        hashValue = await sha512.bind(stream).first;
         break;
     }
 
     return hashValue;
   }
 
-  onClickBack() {
+  void onClickBack() {
     Get.back();
   }
 }

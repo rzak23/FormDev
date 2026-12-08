@@ -8,13 +8,19 @@ import 'package:window_manager/window_manager.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await windowManager.ensureInitialized();
+  // await windowManager.ensureInitialized();
 
-  WindowOptions windowOptions = const WindowOptions(title: "FormDev", minimumSize: Size(800, 600), center: true);
-  await windowManager.waitUntilReadyToShow(windowOptions, () async {
-    await windowManager.show();
-    await windowManager.focus();
-  });
+  // WindowOptions windowOptions = const WindowOptions(title: "FormDev", minimumSize: Size(800, 600), center: true);
+  // await windowManager.waitUntilReadyToShow(windowOptions, () async {
+  //   await windowManager.show();
+  //   await windowManager.focus();
+  // });
+  final window = WindowManager.instance.getCurrent()!;
+
+  window.title = "FormDev";
+  window.minimumSize = const Size(800, 600).toNative();
+  window.center();
+  window.show();
   runApp(const MainApp());
 }
 

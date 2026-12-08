@@ -13,22 +13,16 @@ class Base64ImageController extends GetxController {
 
   String base64codec = "";
 
-  onClickPilihFile() async {
-    FilePickerResult? filePicker = await FilePicker.pickFiles(
-      allowMultiple: false,
-      type: FileType.image,
-      withData: true,
-    );
-    if (filePicker == null) {
-      return;
-    }
+  Future<void> onClickPilihFile() async {
+    final filePicker = await FilePicker.pickFile(type: FileType.image);
+    if (filePicker == null) return;
 
-    _selectedFile = filePicker.files.first;
-    image.value = _selectedFile?.bytes;
+    _selectedFile = filePicker;
+    image.value = await _selectedFile?.readAsBytes();
     await _prosesEncoder();
   }
 
-  _prosesEncoder() async {
+  Future<void> _prosesEncoder() async {
     String result = "";
 
     result = Base64Encoder().convert(image.value!);
@@ -37,7 +31,7 @@ class Base64ImageController extends GetxController {
     txtHasil.text = "data:$mimeType;base64,$result";
   }
 
-  prosesDecoder(String decodeText) {
+  void prosesDecoder(String decodeText) {
     String baseImage = "";
     if (decodeText.contains(';base64,')) {
       baseImage = decodeText.split(';base64,').last;
@@ -52,7 +46,7 @@ class Base64ImageController extends GetxController {
     }
   }
 
-  onClickBack() {
+  void onClickBack() {
     Get.back();
   }
 

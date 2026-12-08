@@ -1,21 +1,21 @@
 name: formdev
-description: "A new Flutter project."
+description: "Developer Tools"
 publish_to: 'none'
 version: 3.0.0
 
 environment:
-  sdk: ^3.7.0
+  sdk: ^3.13.7
 
 dependencies:
   flutter:
     sdk: flutter
   
   # dependencies tambahan taruk disini
-  file_picker: ^11.0.2
+  file_picker: ^13.5.0
   get: ^4.7.3
-  hashlib: ^2.3.4
+  hashlib: ^4.0.0
   icons_launcher: ^3.1.0
-  loading_indicator: ^3.1.1
+  loading_indicator: ^4.0.2
   logger: ^2.4.0
   lorem_gen: ^2.0.1
   msix: ^3.16.13
@@ -23,12 +23,12 @@ dependencies:
   qr_flutter: ^4.1.0
   shared_preferences: ^2.5.5
   uuid: ^4.5.3
-  window_manager: ^0.5.1
+  window_manager: ^0.6.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true
