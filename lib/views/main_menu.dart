@@ -143,6 +143,12 @@ class MainMenu extends GetView<MainMenuController> {
       icon: Icons.image,
     ),
     MenuModel(
+      label: "Markdown Viewer",
+      deskripsi: "Read markdown file or text",
+      onTap: () => controller.onClickMarkdownViewer(),
+      icon: Icons.file_open_outlined,
+    ),
+    MenuModel(
       label: "Converter",
       deskripsi: "Konversi data, panjang",
       onTap: () => controller.onClickConverter(),

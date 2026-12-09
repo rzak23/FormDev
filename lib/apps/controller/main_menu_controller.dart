@@ -53,6 +53,10 @@ class MainMenuController extends GetxController {
     Get.toNamed(RouteName.converter);
   }
 
+  void onClickMarkdownViewer() {
+    Get.toNamed(RouteName.markdownview);
+  }
+
   Future<void> onLoadTheme() async {
     Preference preference = Preference();
 

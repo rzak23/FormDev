@@ -2,6 +2,7 @@ class RouteName {
   static String splashscreen = "/splashscreen";
   static String mainMenu = "/main_menu";
   static String converter = "/converter";
+  static String markdownview = "/markdownview";
 
   static String genUuid = "/generator/uuid";
   static String genLoremIpsum = "/generator/lorem_ipsum";

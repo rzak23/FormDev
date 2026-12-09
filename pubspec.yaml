@@ -9,6 +9,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+
+  markdown_editor_pro:
+    git:
+      url: https://github.com/rzak23/markdown_editor_pro.git
+      ref: main
   
   # dependencies tambahan taruk disini
   file_picker: ^13.5.0
