@@ -12,7 +12,7 @@ class MainMenu extends GetView<MainMenuController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: FdAppbar(
-        titleBar: FdAppTitle(title: "Daftar Tools"),
+        titleBar: FdAppTitle(title: "List of Tools"),
         moreActions: [
           Obx(
             () => Switch(
@@ -90,19 +90,19 @@ class MainMenu extends GetView<MainMenuController> {
   List<MenuModel> get _menuItems => [
     MenuModel(
       label: "UUID Generator",
-      deskripsi: "Pembuatan UUID",
+      deskripsi: "Generating a UUID",
       onTap: () => controller.onClickUuid(),
       icon: Icons.interests_outlined,
     ),
     MenuModel(
       label: "Lorem Ipsum",
-      deskripsi: "Pembuatan text Lorem Ipsum",
+      deskripsi: "Generating Lorem Ipsum Text",
       onTap: () => controller.onClickLorem(),
       icon: Icons.text_fields,
     ),
     MenuModel(
       label: "Nano ID Generator",
-      deskripsi: "Pembuatan Nano ID",
+      deskripsi: "Creating a Nano ID",
       onTap: () => controller.onClickNano(),
       icon: Icons.interests_outlined,
     ),
@@ -114,25 +114,25 @@ class MainMenu extends GetView<MainMenuController> {
     ),
     MenuModel(
       label: "Hash Generator",
-      deskripsi: "Generator Text ke Hash",
+      deskripsi: "Generator Text to Hash",
       onTap: () => controller.onCliCkHashGenerator(),
       icon: Icons.numbers,
     ),
     MenuModel(
       label: "Checksum",
-      deskripsi: "Cek checksum file",
+      deskripsi: "Checksum file",
       onTap: () => controller.onClickChecksum(),
       icon: Icons.search,
     ),
     MenuModel(
       label: "Password Generator",
-      deskripsi: "Pembuatan randow password",
+      deskripsi: "Generating a random password",
       onTap: () => controller.onClickPasswordGenerator(),
       icon: Icons.password,
     ),
     MenuModel(
       label: "QR Generator",
-      deskripsi: "Pembuatan QR Code",
+      deskripsi: "Creating a QR Code",
       onTap: () => controller.onClickQrGenerator(),
       icon: Icons.qr_code,
     ),
@@ -150,7 +150,7 @@ class MainMenu extends GetView<MainMenuController> {
     ),
     MenuModel(
       label: "Converter",
-      deskripsi: "Konversi data, panjang",
+      deskripsi: "Data conversion, length",
       onTap: () => controller.onClickConverter(),
       icon: Icons.change_circle_outlined,
     ),
