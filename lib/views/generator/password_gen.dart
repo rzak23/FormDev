@@ -26,6 +26,7 @@ class PasswordGen extends GetView<PasswordGenController> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Row(
+                    spacing: 20,
                     children: [
                       Expanded(
                         flex: 1,
@@ -49,7 +50,6 @@ class PasswordGen extends GetView<PasswordGenController> {
                       ),
                     ],
                   ),
-                  SizedBox(height: 20),
                   Row(
                     children: [
                       Expanded(
@@ -74,10 +74,14 @@ class PasswordGen extends GetView<PasswordGenController> {
                       ),
                     ],
                   ),
-                  SizedBox(height: 20),
                   FdTextForm(labelText: "Password", controller: controller.txtHasil, readOnly: true),
-                  SizedBox(height: 20),
-                  FdButton(labelText: "Generate", onClick: () => controller.onClickGenerate()),
+                  Row(
+                    spacing: 8,
+                    children: [
+                      FdButton(labelText: "Generate", onClick: () => controller.onClickGenerate()),
+                      FdButton(labelText: "Copy", onClick: () => controller.onClickCopy()),
+                    ],
+                  ),
                 ],
               ),
             ),

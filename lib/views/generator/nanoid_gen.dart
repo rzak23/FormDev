@@ -50,7 +50,13 @@ class NanoidGen extends GetView<NanoidGenController> {
                     SizedBox(height: 20),
                     FdTextForm(labelText: "Hasil", controller: controller.txtHasil, readOnly: true),
                     SizedBox(height: 20),
-                    FdButton(labelText: "Generate", onClick: () => controller.onClickGenerate()),
+                    Row(
+                      spacing: 8,
+                      children: [
+                        FdButton(labelText: "Generate", onClick: () => controller.onClickGenerate()),
+                        FdButton(labelText: "Copy", onClick: () => controller.onClickCopy()),
+                      ],
+                    ),
                   ],
                 ),
               ),

@@ -46,7 +46,13 @@ class Base64Text extends GetView<Base64TextController> {
                   SizedBox(height: 20),
                   FdTextForm(labelText: "Hasil", controller: controller.txtHasil, readOnly: true),
                   SizedBox(height: 20),
-                  FdButton(labelText: "Proses", onClick: () => controller.onClickProses()),
+                  Row(
+                    spacing: 8,
+                    children: [
+                      FdButton(labelText: "Proses", onClick: () => controller.onClickProses()),
+                      FdButton(labelText: "Copy", onClick: () => controller.onClickCopy()),
+                    ],
+                  ),
                 ],
               ),
             ),

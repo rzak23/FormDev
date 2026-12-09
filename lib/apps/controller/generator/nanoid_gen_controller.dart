@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:formdev/apps/models/dropdown_model.dart';
+import 'package:formdev/core/utils/clip_utils.dart';
 import 'package:formdev/core/utils/list_options.dart';
+import 'package:formdev/core/utils/notif_utils.dart';
 import 'package:get/get.dart';
 import 'package:nanoid2/nanoid2.dart';
 
@@ -38,6 +40,11 @@ class NanoidGenController extends GetxController {
   String _generateNano() {
     String id = nanoid(alphabet: selectedOpsi.value, length: panjangChar.value);
     return id;
+  }
+
+  void onClickCopy() async {
+    await ClipUtils.copyText(txtHasil.text);
+    NotifUtils.showToast("Copied successfully");
   }
 
   void onClickBack() {

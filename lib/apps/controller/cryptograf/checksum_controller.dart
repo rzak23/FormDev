@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:formdev/apps/config/enum.dart';
 import 'package:formdev/apps/models/dropdown_model.dart';
+import 'package:formdev/core/utils/clip_utils.dart';
 import 'package:formdev/core/utils/list_options.dart';
 import 'package:formdev/core/utils/notif_utils.dart';
 import 'package:get/get.dart';
@@ -65,8 +66,8 @@ class ChecksumController extends GetxController {
   }
 
   Future<void> onClickCopy() async {
-    await Clipboard.setData(ClipboardData(text: txtHasil.text));
-    NotifUtils.showToast("Berhasil di salin");
+    await ClipUtils.copyText(txtHasil.text);
+    NotifUtils.showToast("Copied successfully");
   }
 
   void onClickBack() {

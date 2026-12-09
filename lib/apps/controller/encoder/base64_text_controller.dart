@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:formdev/core/utils/clip_utils.dart';
+import 'package:formdev/core/utils/notif_utils.dart';
 import 'package:get/get.dart';
 
 class Base64TextController extends GetxController {
@@ -29,6 +31,11 @@ class Base64TextController extends GetxController {
     }
 
     txtHasil.text = result.toString();
+  }
+
+  void onClickCopy() async {
+    await ClipUtils.copyText(txtHasil.text);
+    NotifUtils.showToast("Copied successfully");
   }
 
   void onClickBack() {

@@ -24,6 +24,7 @@ class HashGenerator extends GetView<HashGeneratorController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
+                spacing: 20,
                 children: [
                   Row(
                     children: [
@@ -37,15 +38,34 @@ class HashGenerator extends GetView<HashGeneratorController> {
                       ),
                     ],
                   ),
-                  SizedBox(height: 20),
-                  FdTextForm(labelText: "MD5", controller: controller.txtHasilMD5, readOnly: true),
-                  SizedBox(height: 20),
-                  FdTextForm(labelText: "SHA1", controller: controller.txtHasilSHA1, readOnly: true),
-                  SizedBox(height: 20),
-                  FdTextForm(labelText: "SHA256", controller: controller.txtHasilSHA256, readOnly: true),
-                  SizedBox(height: 20),
-                  FdTextForm(labelText: "SHA512", controller: controller.txtHasilSHA512, readOnly: true),
-                  SizedBox(height: 20),
+                  FdTextForm(
+                    labelText: "MD5",
+                    controller: controller.txtHasilMD5,
+                    readOnly: true,
+                    suffixIcon: Icons.copy_outlined,
+                    suffixAction: () => controller.onClickCopy(tipe: "md5"),
+                  ),
+                  FdTextForm(
+                    labelText: "SHA1",
+                    controller: controller.txtHasilSHA1,
+                    readOnly: true,
+                    suffixIcon: Icons.copy_outlined,
+                    suffixAction: () => controller.onClickCopy(tipe: "sha1"),
+                  ),
+                  FdTextForm(
+                    labelText: "SHA256",
+                    controller: controller.txtHasilSHA256,
+                    readOnly: true,
+                    suffixIcon: Icons.copy_outlined,
+                    suffixAction: () => controller.onClickCopy(tipe: "sha256"),
+                  ),
+                  FdTextForm(
+                    labelText: "SHA512",
+                    controller: controller.txtHasilSHA512,
+                    readOnly: true,
+                    suffixIcon: Icons.copy_outlined,
+                    suffixAction: () => controller.onClickCopy(tipe: "sha512"),
+                  ),
                   FdButton(labelText: "Hash", onClick: () => controller.onClickHash()),
                 ],
               ),

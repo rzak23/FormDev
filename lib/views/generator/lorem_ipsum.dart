@@ -92,9 +92,10 @@ class LoremIpsum extends GetView<LoremIpsumController> {
                     ),
                     SizedBox(height: 20),
                     Row(
+                      spacing: 8,
                       children: [
                         FdButton(labelText: "Generate", onClick: () => controller.onClickGenerate()),
-                        SizedBox(width: 8),
+                        FdButton(labelText: "Copy", onClick: () => controller.onClickCopy()),
                         FdButton(
                           labelText: "Reset",
                           textColor: theme.onError,

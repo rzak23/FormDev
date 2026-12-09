@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:formdev/core/utils/clip_utils.dart';
+import 'package:formdev/core/utils/notif_utils.dart';
 import 'package:get/get.dart';
 import 'package:hashlib/hashlib.dart';
+import 'package:toastification/toastification.dart';
 
 class HashGeneratorController extends GetxController {
   TextEditingController txtInput = TextEditingController();
@@ -30,6 +33,34 @@ class HashGeneratorController extends GetxController {
       "sha512": sha512.string(input),
     };
     return data;
+  }
+
+  void onClickCopy({String tipe = "md5"}) async {
+    String message = "";
+    switch (tipe) {
+      case "md5":
+        message = txtHasilMD5.text;
+        break;
+      case "sha1":
+        message = txtHasilSHA1.text;
+        break;
+      case "sha256":
+        message = txtHasilSHA256.text;
+        break;
+      case "sha512":
+        message = txtHasilSHA512.text;
+        break;
+      default:
+        message = "error";
+    }
+
+    if (message == "error") {
+      NotifUtils.showToast("Tipe hash tidak didukung", type: ToastificationType.error);
+      return;
+    }
+
+    await ClipUtils.copyText(message);
+    NotifUtils.showToast("Copied successfully");
   }
 
   void onClickBack() {
