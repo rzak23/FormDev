@@ -4,6 +4,7 @@ import 'package:formdev/core/bindings/app_bindings.dart';
 import 'package:formdev/core/routes/app_routes.dart';
 import 'package:formdev/core/theme/app_colors.dart';
 import 'package:get/get.dart';
+import 'package:toastification/toastification.dart';
 import 'package:window_manager/window_manager.dart';
 
 void main() async {
@@ -31,15 +32,17 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final themeController = Get.put(ThemeController());
     return Obx(
-      () => GetMaterialApp(
-        title: "FormDev",
-        debugShowCheckedModeBanner: true,
-        theme: AppColors.lightTheme(),
-        darkTheme: AppColors.darkTheme(),
-        themeMode: themeController.themeMode,
-        initialRoute: AppRoutes.initial,
-        initialBinding: SplashscreenBinding(),
-        getPages: AppRoutes.pages,
+      () => ToastificationWrapper(
+        child: GetMaterialApp(
+          title: "FormDev",
+          debugShowCheckedModeBanner: true,
+          theme: AppColors.lightTheme(),
+          darkTheme: AppColors.darkTheme(),
+          themeMode: themeController.themeMode,
+          initialRoute: AppRoutes.initial,
+          initialBinding: SplashscreenBinding(),
+          getPages: AppRoutes.pages,
+        ),
       ),
     );
   }
