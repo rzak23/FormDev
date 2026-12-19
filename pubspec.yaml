@@ -1,7 +1,7 @@
 name: formdev
 description: "Developer Tools"
 publish_to: 'none'
-version: 3.0.0
+version: 3.1.1
 
 environment:
   sdk: ^3.13.7
@@ -52,7 +52,7 @@ msix_config:
   display_name: FormDev
   publisher_display_name: Re.Studio
   identity_name: 35602Re.Studio.FormDev
-  msix_version: 3.0.0.0
+  msix_version: 3.1.1.0
   logo_path: assets/icon/formdev.png
   trim_logo: false
   languages: id-ID
