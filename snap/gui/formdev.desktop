@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=FormDev
+Comment=Developer tools by developer
+Exec=formdev
+Icon=${SNAP}/meta/gui/formdev.png
+Terminal=false
+Type=Application
+Categories=Development;
+StartupWMClass=com.restudio.formdev

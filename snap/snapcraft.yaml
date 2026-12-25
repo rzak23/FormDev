@@ -1,0 +1,40 @@
+name: formdev
+title: FormDev
+summary: Developer tools by developer
+description: |
+  FormDev adalah kumpulan developer tools (formatter, markdown editor,
+  generator, dan lainnya) yang dibangun dengan Flutter.
+
+  Dibuat oleh Re.Studio.
+
+version: '3.1.1'
+base: core24
+grade: stable
+confinement: strict
+
+icon: snap/gui/formdev.png
+license: MIT
+
+platforms:
+  amd64:
+
+apps:
+  formdev:
+    command: bin/formdev
+    extensions:
+      - gnome
+    plugs:
+      - home
+      - removable-media
+      - network
+      - network-status
+
+parts:
+  formdev:
+    plugin: dump
+    source: build/linux/x64/release/bundle
+    source-type: local
+    organize:
+      '*': bin/
+    stage:
+      - bin

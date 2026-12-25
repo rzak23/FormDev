@@ -1,0 +1,79 @@
+name: Release Snap
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-snap:
+    name: Build & publish Linux snap
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read version from pubspec.yaml
+        id: version
+        run: |
+          version="$(grep -m1 '^version:' pubspec.yaml | awk '{print $2}')"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "Snap version: ${version}"
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.8'
+          channel: stable
+          cache: true
+
+      - name: Authorize private git dependencies
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -n "${GH_PAT}" ]; then
+            git config --global url."https://x-access-token:${GH_PAT}@github.com/".insteadOf "https://github.com/"
+          fi
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev
+
+      - name: Get Flutter dependencies
+        run: flutter pub get
+
+      - name: Build Linux release
+        run: flutter build linux --release
+
+      - name: Set snap version
+        run: |
+          sed -i "s/^version: .*/version: '${{ steps.version.outputs.version }}'/" snap/snapcraft.yaml
+          grep -m1 '^version:' snap/snapcraft.yaml
+
+      - name: Install snapcraft
+        run: sudo snap install snapcraft --classic
+
+      - name: Pack snap
+        run: snapcraft pack --destructive-mode
+
+      - name: Upload snap artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: formdev-snap-${{ steps.version.outputs.version }}
+          path: '*.snap'
+          if-no-files-found: error
+
+      - name: Publish to Snap Store (stable)
+        if: github.event_name == 'release'
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        run: |
+          if [ -z "${SNAPCRAFT_STORE_CREDENTIALS}" ]; then
+            echo "Secret SNAPCRAFT_STORE_CREDENTIALS belum di-set." >&2
+            exit 1
+          fi
+          snapcraft upload --release=stable ./*.snap
