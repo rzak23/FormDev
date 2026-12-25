@@ -376,6 +376,22 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.0.1"
+  markdown:
+    dependency: transitive
+    description:
+      name: markdown
+      sha256: da4d5fb01371422ff394014df98687f37f6c1378ee7bbee858050bd3edb222f5
+      url: "https://pub.dev"
+    source: hosted
+    version: "7.4.0"
+  markdown_editor_pro:
+    dependency: "direct main"
+    description:
+      name: markdown_editor_pro
+      sha256: "2fc70df8f59ab2e2bc6cebe7f850f7af9ff72699ca6325e6bd19d36ea2498cc4"
+      url: "https://package.kertasada.web.id/api/packages/restudio/pub/"
+    source: hosted
+    version: "1.0.0"
   matcher:
     dependency: transitive
     description:

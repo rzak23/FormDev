@@ -25,6 +25,9 @@ dependencies:
   toastification: ^3.2.2
   uuid: ^4.5.3
   window_manager: ^0.6.0
+  markdown_editor_pro:
+    hosted: https://package.kertasada.web.id/api/packages/restudio/pub/
+    version: 1.0.0
 
 dev_dependencies:
   flutter_test:
